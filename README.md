@@ -87,53 +87,24 @@
 ├── images/
 │   └── profile.svg              # 프로필 아바타 이미지
 └── docs/
+    ├── diagrams/
+    │   ├── system-architecture.png  # 전체 시스템 아키텍처 다이어그램
+    │   └── data-flow.png            # 단방향 상태 관리 데이터 흐름도
     └── screenshots/
-        ├── desktop.png          # 데스크톱(1280px) 실행 스크린샷
-        ├── mobile.png           # 모바일(375px) 실행 스크린샷
-        └── dark_mode.png        # 다크 모드 실행 스크린샷
+        ├── desktop.png              # 데스크톱(1280px) 실행 스크린샷
+        ├── mobile.png               # 모바일(375px) 실행 스크린샷
+        └── dark_mode.png            # 다크 모드 실행 스크린샷
 ```
 
 ### 전체 시스템 구성도
 HTML(구조), CSS(표현·디자인 토큰), JavaScript(상태·이벤트·비동기 통신) 3계층을 분리하고, 브라우저 API(`localStorage`, `IntersectionObserver`) 및 `GitHub REST API`와 연동합니다.
 
-```mermaid
-flowchart TD
-    User["사용자 (모바일 / 태블릿 / 데스크톱 브라우저)"]
-
-    subgraph Frontend["클라이언트 (순수 HTML / CSS / JS)"]
-        HTML["index.html (시맨틱 마크업 6개 섹션)"]
-        CSS["css/style.css (:root / dark 변수, Flex, Grid, 미디어 쿼리)"]
-        JS["js/main.js (이벤트 핸들러, appState, 렌더러)"]
-    end
-
-    subgraph External["브라우저 API 및 외부 서비스"]
-        Storage["localStorage (다크 모드 상태 영속화)"]
-        Observer["IntersectionObserver (스크롤 등장 감지)"]
-        GitHubAPI["GitHub REST API (/users/woogie0403/repos)"]
-    end
-
-    User -->|"클릭 / 스크롤 / 입력 / 제출"| HTML
-    HTML -->|"defer 로드"| JS
-    CSS -->|"스타일 및 테마 변수 적용"| HTML
-    JS -->|"classList / data-theme / DOM 업데이트"| HTML
-    JS <-->|"getItem / setItem"| Storage
-    JS <-->|"threshold 0.2 관찰"| Observer
-    JS <-->|"fetch + async/await (HTTPS JSON)"| GitHubAPI
-```
+![전체 시스템 아키텍처](./docs/diagrams/system-architecture.png)
 
 ### 상태 기반 단방향 데이터 흐름 (`js/main.js`)
 UI를 직접 여기저기 수정하지 않고, 중앙 상태 객체(`appState`)를 변경한 뒤 전용 렌더링 함수(`render*`)를 호출하는 구조로 설계했습니다.
 
-```mermaid
-flowchart LR
-    Event["사용자 이벤트 (click / input / submit / 초기 로드)"]
-    Handler["이벤트 핸들러 (toggleTheme / fetchProjects / handleFormInput)"]
-    State["appState 상태 변경 (theme / projectsStatus / formErrors)"]
-    Render["렌더링 함수 (renderTheme / renderProjects / renderFormValidation)"]
-    DOM["DOM 업데이트 (data-theme / innerHTML / textContent / classList)"]
-
-    Event --> Handler --> State --> Render --> DOM
-```
+![상태 기반 단방향 데이터 흐름](./docs/diagrams/data-flow.png)
 
 ---
 
