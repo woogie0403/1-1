@@ -4,6 +4,7 @@
 const HEADER_SCROLL_THRESHOLD = 60;
 const SCROLL_TOP_THRESHOLD = 300;
 const THEME_STORAGE_KEY = 'portfolio-theme';
+const INTERSECTION_THRESHOLD = 0.2;
 
 // 애플리케이션 상태 (이벤트 -> 상태 변경 -> 화면 업데이트)
 const appState = {
@@ -17,6 +18,7 @@ const hamburgerBtn = document.querySelector('#hamburger-btn');
 const themeToggleBtn = document.querySelector('#theme-toggle');
 const anchorLinks = document.querySelectorAll('a[href^="#"]');
 const scrollTopBtn = document.querySelector('#scroll-top-btn');
+const fadeSections = document.querySelectorAll('.fade-in');
 
 // 1. 모바일 햄버거 메뉴 토글 & 닫기
 const toggleMobileMenu = () => {
@@ -121,9 +123,34 @@ const initTheme = () => {
   renderTheme();
 };
 
+// 6. 스크롤 등장 애니메이션 (IntersectionObserver)
+const initScrollAnimation = () => {
+  if (fadeSections.length === 0) return;
+
+  if (!('IntersectionObserver' in window)) {
+    fadeSections.forEach((section) => section.classList.add('visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: INTERSECTION_THRESHOLD }
+  );
+
+  fadeSections.forEach((section) => observer.observe(section));
+};
+
 // 이벤트 연결 및 초기 실행
 const init = () => {
   initTheme();
+  initScrollAnimation();
 
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', toggleTheme);
