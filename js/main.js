@@ -7,6 +7,7 @@ const THEME_STORAGE_KEY = 'portfolio-theme';
 const INTERSECTION_THRESHOLD = 0.2;
 const GITHUB_USERNAME = 'woogie0403';
 const GITHUB_REPOS_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // 애플리케이션 상태 (이벤트 -> 상태 변경 -> 화면 업데이트)
 const appState = {
@@ -14,6 +15,13 @@ const appState = {
   projectsStatus: 'loading', // 'loading' | 'success' | 'error' | 'empty'
   projects: [],
   projectsError: '',
+  formErrors: {
+    name: '',
+    email: '',
+    message: '',
+  },
+  formSubmitted: false,
+  formStatusMessage: '',
 };
 
 // DOM 요소 선택
@@ -25,6 +33,14 @@ const anchorLinks = document.querySelectorAll('a[href^="#"]');
 const scrollTopBtn = document.querySelector('#scroll-top-btn');
 const fadeSections = document.querySelectorAll('.fade-in');
 const projectsContainer = document.querySelector('#projects-container');
+const contactForm = document.querySelector('#contact-form');
+const nameInput = document.querySelector('#contact-name');
+const emailInput = document.querySelector('#contact-email');
+const messageInput = document.querySelector('#contact-message');
+const nameError = document.querySelector('#name-error');
+const emailError = document.querySelector('#email-error');
+const messageError = document.querySelector('#message-error');
+const formStatus = document.querySelector('#form-status');
 
 // 유틸리티: HTML 특수문자 이스케이프 (외부 API 문자열 안전 삽입)
 const escapeHtml = (text) => {
@@ -278,6 +294,103 @@ const fetchProjects = async () => {
   renderProjects();
 };
 
+// 8. Contact 폼 유효성 검사 및 상태 렌더링
+const validateFormField = (fieldName, value) => {
+  const trimmed = String(value ?? '').trim();
+
+  if (fieldName === 'name') {
+    return trimmed === '' ? '이름을 입력해 주세요.' : '';
+  }
+
+  if (fieldName === 'email') {
+    if (trimmed === '') {
+      return '이메일을 입력해 주세요.';
+    }
+    if (!EMAIL_REGEX.test(trimmed)) {
+      return '올바른 이메일 형식을 입력해 주세요. (예: name@example.com)';
+    }
+    return '';
+  }
+
+  if (fieldName === 'message') {
+    return trimmed === '' ? '메시지를 입력해 주세요.' : '';
+  }
+
+  return '';
+};
+
+const renderFormValidation = () => {
+  const fieldPairs = [
+    { input: nameInput, errorEl: nameError, message: appState.formErrors.name },
+    { input: emailInput, errorEl: emailError, message: appState.formErrors.email },
+    { input: messageInput, errorEl: messageError, message: appState.formErrors.message },
+  ];
+
+  fieldPairs.forEach(({ input, errorEl, message }) => {
+    const hasError = message !== '';
+    if (input) {
+      input.classList.toggle('invalid', hasError);
+      input.setAttribute('aria-invalid', String(hasError));
+    }
+    if (errorEl) {
+      errorEl.textContent = message;
+    }
+  });
+
+  if (formStatus) {
+    formStatus.textContent = appState.formStatusMessage;
+    formStatus.classList.toggle('success', appState.formSubmitted);
+    formStatus.classList.toggle(
+      'error',
+      !appState.formSubmitted && appState.formStatusMessage !== ''
+    );
+  }
+};
+
+const handleFormInput = (event) => {
+  const { name, value } = event.target;
+  if (!(name in appState.formErrors)) return;
+
+  appState.formErrors[name] = validateFormField(name, value);
+  appState.formSubmitted = false;
+  appState.formStatusMessage = '';
+  renderFormValidation();
+};
+
+const handleFormSubmit = (event) => {
+  event.preventDefault();
+  if (!nameInput || !emailInput || !messageInput) return;
+
+  appState.formErrors = {
+    name: validateFormField('name', nameInput.value),
+    email: validateFormField('email', emailInput.value),
+    message: validateFormField('message', messageInput.value),
+  };
+
+  const hasAnyError = Object.values(appState.formErrors).some((msg) => msg !== '');
+
+  if (hasAnyError) {
+    appState.formSubmitted = false;
+    appState.formStatusMessage = '입력 항목을 다시 확인해 주세요.';
+    renderFormValidation();
+
+    const firstInvalidInput = [nameInput, emailInput, messageInput].find((input) =>
+      input.classList.contains('invalid')
+    );
+    if (firstInvalidInput) {
+      firstInvalidInput.focus();
+    }
+    return;
+  }
+
+  appState.formSubmitted = true;
+  appState.formStatusMessage = '문의가 성공적으로 접수되었습니다! 감사합니다.';
+  if (contactForm) {
+    contactForm.reset();
+  }
+  renderFormValidation();
+};
+
 // 이벤트 연결 및 초기 실행
 const init = () => {
   initTheme();
@@ -298,6 +411,16 @@ const init = () => {
 
   if (scrollTopBtn) {
     scrollTopBtn.addEventListener('click', scrollToTop);
+  }
+
+  [nameInput, emailInput, messageInput].forEach((input) => {
+    if (input) {
+      input.addEventListener('input', handleFormInput);
+    }
+  });
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', handleFormSubmit);
   }
 
   window.addEventListener('scroll', handleScroll);
