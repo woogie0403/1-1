@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="프로필 아바타">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="100" fill="url(#bg-grad)" />
+  <circle cx="100" cy="78" r="34" fill="#f8fafc" />
+  <path d="M42 172c0-31 26-52 58-52s58 21 58 52" fill="#f8fafc" />
+</svg>
