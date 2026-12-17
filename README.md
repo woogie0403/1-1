@@ -6,55 +6,95 @@
 ---
 
 ## 목차
-1. [프로젝트 소개](#1-프로젝트-소개)
-2. [배포 URL 및 실행 화면](#2-배포-url-및-실행-화면)
-3. [시스템 아키텍처](#3-시스템-아키텍처)
-4. [과제 목표 핵심 정리 (평가 발표용)](#4-과제-목표-핵심-정리-평가-발표용)
+1. [프로젝트 소개 및 배포 URL](#1-프로젝트-소개-및-배포-url)
+2. [사용 기술 및 제약 사항 준수](#2-사용-기술-및-제약-사항-준수)
+3. [주요 구현 기능 및 기준값](#3-주요-구현-기능-및-기준값)
+4. [폴더 구조 및 시스템 아키텍처](#4-폴더-구조-및-시스템-아키텍처)
+5. [과제 목표 핵심 정리](#5-과제-목표-핵심-정리)
    - [Q1. HTML 시맨틱 태그 사용 이유와 구조 설계 기준](#q1-html-시맨틱-태그-사용-이유와-구조-설계-기준)
    - [Q2. CSS Flexbox와 Grid의 차이 및 선택 기준](#q2-css-flexbox와-grid의-차이-및-선택-기준)
    - [Q3. querySelector DOM 선택과 addEventListener 이벤트 연결 흐름](#q3-queryselector-dom-선택과-addeventlistener-이벤트-연결-흐름)
-   - [Q4. 화살표 함수, 구조분해 할당, 배열 메서드(map/filter)의 필요성과 활용](#q4-화살표-함수-구조분해-할당-배열-메서드mapfilter의-필요성과-활용)
-   - [Q5. fetch와 async/await 비동기 데이터 조회 및 상태별 UI 표현](#q5-fetch와-asyncawait-비동기-데이터-조회-및-상태별-ui-표현)
-   - [Q6. 이벤트 → 상태 변경 → DOM 업데이트 연결 흐름 (React 기초)](#q6-이벤트--상태-변경--dom-업데이트-연결-흐름-react-기초)
-5. [주요 구현 기능 및 기준값](#5-주요-구현-기능-및-기준값)
-6. [사용 기술 및 제약 사항 준수](#6-사용-기술-및-제약-사항-준수)
-7. [폴더 구조 및 로컬 실행 방법](#7-폴더-구조-및-로컬-실행-방법)
+   - [Q4. 화살표 함수와 구조분해 할당 및 배열 메서드 활용](#q4-화살표-함수와-구조분해-할당-및-배열-메서드-활용)
+   - [Q5. fetch와 async await 비동기 데이터 조회 및 상태별 UI 표현](#q5-fetch와-async-await-비동기-데이터-조회-및-상태별-ui-표현)
+   - [Q6. 이벤트에서 상태 변경 및 DOM 업데이트 연결 흐름](#q6-이벤트에서-상태-변경-및-dom-업데이트-연결-흐름)
+6. [실행 화면 스크린샷](#6-실행-화면-스크린샷)
+7. [로컬 실행 방법](#7-로컬-실행-방법)
 
 ---
 
-## 1. 프로젝트 소개
+## 1. 프로젝트 소개 및 배포 URL
 * **과제명**: 나를 소개하는 웹페이지 처음부터 만들기 (웹 기초와 프론트엔드)
 * **개발자**: 김재욱 (GitHub: [`@woogie0403`](https://github.com/woogie0403))
-* **핵심 목표**:
-  * React, Vue, jQuery, Bootstrap, Tailwind CSS 등 외부 라이브러리 없이 브라우저 기본 언어(HTML/CSS/JS)만으로 반응형 웹사이트 완성
-  * 모바일 퍼스트 반응형 레이아웃, 인터랙티브 UI, `localStorage` 상태 유지, GitHub REST API 비동기 연동 및 예외(403 레이트 리밋 포함) 처리 구현
-  * 모든 핵심 기능을 **단방향 상태 관리 흐름(이벤트 → 상태 → 렌더링)**으로 구조화하여 유지보수성과 설명 가능성 확보
-
----
-
-## 2. 배포 URL 및 실행 화면
-
-### 배포 링크
 * **GitHub 저장소**: [https://github.com/woogie0403/1-1](https://github.com/woogie0403/1-1)
 * **GitHub Pages 배포 URL**: [https://woogie0403.github.io/1-1/](https://woogie0403.github.io/1-1/)
-
-### 실행 화면 스크린샷
-
-#### 데스크톱 화면 (`1280px` 라이트 모드)
-![데스크톱 화면](./docs/screenshots/desktop.png)
-
-#### 모바일 화면 (`375px` 반응형 1열 · 햄버거 버튼 노출)
-![모바일 화면](./docs/screenshots/mobile.png)
-
-#### 다크 모드 화면 (`[data-theme="dark"]` · `localStorage` 유지)
-![다크 모드 화면](./docs/screenshots/dark_mode.png)
+* **프로젝트 목적**:
+  * React, Vue, jQuery, Bootstrap, Tailwind CSS 등 외부 라이브러리 없이 브라우저 기본 언어(HTML/CSS/JS)만으로 반응형 포트폴리오 완성
+  * 모바일 퍼스트 반응형 레이아웃, 인터랙티브 UI, `localStorage` 상태 유지, GitHub REST API 비동기 연동 및 예외(403 레이트 리밋 포함) 처리 구현
+  * 모든 핵심 기능을 **단방향 상태 관리 흐름(이벤트 → 상태 → 렌더링)**으로 구조화하여 유지보수성과 코드 설명 가능성 확보
 
 ---
 
-## 3. 시스템 아키텍처
+## 2. 사용 기술 및 제약 사항 준수
+* **Markup**: HTML5 (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`, `alt`, `<label for>`-`id`, `aria-*`)
+* **Styling**: CSS3 (`:root` & `[data-theme="dark"]` CSS 변수, Flexbox, CSS Grid `auto-fit`/`minmax`, 모바일 퍼스트 `@media (min-width: 768px)` / `(min-width: 1024px)`)
+* **Scripting**: Vanilla JavaScript ES6+ (`const`/`let`, `defer`, `addEventListener`, `IntersectionObserver`, `localStorage`, `fetch` + `async/await`, `try/catch`, `map`/`forEach`, 구조분해 할당, 템플릿 리터럴)
+* **External API & Deploy**: GitHub REST API (`/users/woogie0403/repos`), Git & GitHub Pages
 
-### 전체 구성도
-HTML(구조), CSS(표현·디자인 토큰), JavaScript(상태·이벤트·비동기 통신) 3계층을 엄격히 분리하고, 브라우저 내장 저장소(`localStorage`) 및 외부 API(`GitHub REST API`)와 연동합니다.
+| 제약 항목 | 준수 여부 | 구현 방식 |
+| :--- | :---: | :--- |
+| React, Vue, jQuery, Bootstrap, Tailwind 등 외부 라이브러리 금지 | 준수 | 순수 HTML / CSS / Vanilla JS만 사용 (외부 CDN 0건) |
+| `var` 대신 `const`, `let`만 사용 | 준수 | 전체 JS 코드에서 `var` 0건 |
+| HTML 인라인 `onclick` 금지 | 준수 | `addEventListener`로만 이벤트 바인딩 |
+| HTML / JS 인라인 스타일(`style="..."`) 금지 | 준수 | CSS 변수 및 `classList`·`data-theme` 속성으로 제어 |
+| `<script defer>` 연결 & 최신 Chrome/Edge 정상 동작 | 준수 | `defer` 연결 및 콘솔 런타임 오류 0건 |
+
+---
+
+## 3. 주요 구현 기능 및 기준값
+
+### 구현 기능 요약
+1. **시맨틱 6개 섹션**: Hero, About, Skills, Projects, Contact, Footer 및 섹션 이동 앵커 링크
+2. **모바일 퍼스트 반응형 레이아웃**: 기본 모바일(1열, 햄버거 버튼) → 태블릿(`768px`, 2열, 가로 메뉴) → 데스크톱(`1024px`, 3열)
+3. **인터랙티브 UI**:
+   * 모바일 햄버거 메뉴 토글 (`classList.toggle('active')`)
+   * 앵커 클릭 시 부드러운 스크롤 이동 (`event.preventDefault()`, `scrollIntoView`)
+   * 스크롤 위치에 따른 헤더 배경색 변경 & 스크롤 탑(`↑`) 버튼 노출/이동
+   * `IntersectionObserver` 기반 섹션 등장 애니메이션 (`prefers-reduced-motion` 배려 포함)
+4. **다크 모드 상태 유지**: `[data-theme="dark"]` 변수 전환 및 `localStorage` 저장으로 새로고침 후 유지
+5. **GitHub API 비동기 연동**: `woogie0403` 공개 저장소 최대 6개 최신순 조회 + 로딩/성공/에러(`403` 포함 + 재시도)/빈 상태 UI
+6. **Contact 폼 UX**: 공백(`.trim()`)·필수값·정규표현식 이메일 검증, `input` 실시간 피드백, `submit` 시 `event.preventDefault()` 및 접수 성공 메시지 표시
+
+### 인터랙션 기준값 설정
+| 기능 | 설정 상수 (`js/main.js`) | 기준값 |
+| :--- | :--- | :--- |
+| 네비게이션 스크롤 배경색 변경 | `HEADER_SCROLL_THRESHOLD` | `60px` 이상 |
+| 스크롤 탑(`↑`) 버튼 노출 | `SCROLL_TOP_THRESHOLD` | `300px` 이상 |
+| 스크롤 등장 애니메이션 임계값 | `INTERSECTION_THRESHOLD` | `0.2` (요소 20% 노출 시) |
+
+---
+
+## 4. 폴더 구조 및 시스템 아키텍처
+
+### 폴더 구조
+```text
+.
+├── index.html                   # 시맨틱 HTML5 메인 페이지 (6개 섹션)
+├── README.md                    # 프로젝트 개요, 아키텍처 및 평가 발표용 정리
+├── css/
+│   └── style.css                # 디자인 토큰(:root/dark), Flex/Grid, 모바일 퍼스트 반응형
+├── js/
+│   └── main.js                  # 상태 관리(appState), 이벤트, API 연동, 폼 검증
+├── images/
+│   └── profile.svg              # 프로필 아바타 이미지
+└── docs/
+    └── screenshots/
+        ├── desktop.png          # 데스크톱(1280px) 실행 스크린샷
+        ├── mobile.png           # 모바일(375px) 실행 스크린샷
+        └── dark_mode.png        # 다크 모드 실행 스크린샷
+```
+
+### 전체 시스템 구성도
+HTML(구조), CSS(표현·디자인 토큰), JavaScript(상태·이벤트·비동기 통신) 3계층을 분리하고, 브라우저 API(`localStorage`, `IntersectionObserver`) 및 `GitHub REST API`와 연동합니다.
 
 ```mermaid
 flowchart TD
@@ -97,11 +137,13 @@ flowchart LR
 
 ---
 
-## 4. 과제 목표 핵심 정리 (평가 발표용)
+## 5. 과제 목표 핵심 정리
+
+> 평가 시 바로 설명할 수 있도록 과제 목표 6개 항목을 실제 코드 근거와 함께 정리했습니다.
 
 ### Q1. HTML 시맨틱 태그 사용 이유와 구조 설계 기준
 * **시맨틱 태그를 사용하는 이유**:
-  1. **웹 접근성(Accessibility)**: 스크린 리더 등 보조 기기가 페이지의 머릿말, 주 메뉴, 핵심 본문, 꼬릿말을 정확히 구분해 안내할 수 있습니다.
+  1. **웹 접근성(Accessibility)**: 스크린 리더 등 보조 기기가 페이지의 머리말, 주 메뉴, 핵심 본문, 꼬리말을 정확히 구분해 안내할 수 있습니다.
   2. **검색엔진 최적화(SEO)**: 검색 크롤러가 문서의 핵심 콘텐츠 영역(`<main>`, `<section>`, `<article>`)과 제목 계층(`h1`~`h3`)을 명확히 파악합니다.
   3. **유지보수성과 가독성**: `<div>`가 중첩된 코드보다 태그 이름만으로 영역의 역할을 즉시 파악할 수 있습니다.
 * **본 프로젝트의 구조 설계 기준 (`index.html`)**:
@@ -129,7 +171,7 @@ flowchart LR
 
 ---
 
-### Q3. `querySelector` DOM 선택과 `addEventListener` 이벤트 연결 흐름
+### Q3. querySelector DOM 선택과 addEventListener 이벤트 연결 흐름
 * **동작 흐름 (`index.html` → `js/main.js`)**:
   1. **DOM 준비 보장 (`defer`)**: `<script src="./js/main.js" defer></script>`로 연결해 HTML 파싱이 완료되어 DOM 트리가 모두 만들어진 직후 스크립트가 실행되도록 보장합니다.
   2. **DOM 선택 (`querySelector` / `querySelectorAll`)**: 파일 상단에서 CSS 선택자로 제어할 요소를 한 번에 캐싱합니다(예: `#header`, `#nav-menu`, `#hamburger-btn`, `a[href^="#"]`, `.fade-in`, `#contact-form`).
@@ -138,7 +180,7 @@ flowchart LR
 
 ---
 
-### Q4. 화살표 함수, 구조분해 할당, 배열 메서드(`map`/`filter`)의 필요성과 활용
+### Q4. 화살표 함수와 구조분해 할당 및 배열 메서드 활용
 * **화살표 함수 (`=>`)**:
   * **필요성**: 콜백 함수를 간결하게 표현하고 불필요한 `this` 바인딩 혼란을 방지합니다.
   * **활용**: 모든 이벤트 핸들러(`toggleMobileMenu`, `handleScroll`), 비동기 함수(`fetchProjects`), 배열 콜백에 일관되게 사용했습니다.
@@ -152,11 +194,11 @@ flowchart LR
   * **`map()` (데이터 → UI 변환)**: 원본 배열을 건드리지 않고 각 데이터를 새로운 값으로 1:1 변환할 때 사용합니다. 본 프로젝트에서는 `appState.projects.map((repo) => createProjectCardHtml(repo)).join('')`로 GitHub JSON 배열을 HTML 카드 문자열로 변환했습니다.
   * **`forEach()` (반복 부수 효과)**: 여러 DOM 요소에 이벤트 리스너를 붙이거나(`anchorLinks.forEach(...)`, `[nameInput, emailInput, messageInput].forEach(...)`), `IntersectionObserver`에 섹션을 등록할 때 사용했습니다.
   * **`some()` / `find()`**: 폼 검증 에러 존재 여부 판별(`some`) 및 첫 번째 오류 입력창 포커스 이동(`find`)에 활용했습니다.
-  * **`filter()` (조건 필터링 개념)**: 원본 배열을 유지한 채 특정 조건을 만족하는 항목만 새 배열로 추출할 때 사용합니다(예: 보너스 과제인 언어별 프로젝트 필터링 시 `appState.projects.filter((repo) => repo.language === selectedLang)` 형태로 확장 가능).
+  * **`filter()` (조건 필터링 개념)**: 원본 배열을 유지한 채 특정 조건을 만족하는 항목만 새 배열로 추출할 때 사용합니다(예: 언어별 프로젝트 필터링 확장 시 `appState.projects.filter((repo) => repo.language === selectedLang)` 형태 적용 가능).
 
 ---
 
-### Q5. `fetch`와 `async/await` 비동기 데이터 조회 및 상태별 UI 표현
+### Q5. fetch와 async await 비동기 데이터 조회 및 상태별 UI 표현
 * **비동기 요청과 에러 방어 (`fetchProjects()`)**:
   * 외부 API 통신은 응답 시간이 불확실하므로 `async/await`로 비동기 코드를 동기식처럼 읽기 쉽게 작성했습니다.
   * **중요 포인트 (`if (!response.ok)`)**: `fetch`는 네트워크 단절 시에만 예외를 던지고, **HTTP `403`(GitHub 비인증 시간당 60회 레이트 리밋 초과)이나 `404`**는 예외를 던지지 않습니다. 따라서 `if (!response.ok)`를 직접 검사해 `403` 전용 안내 메시지를 담아 `throw new Error(...)`를 발생시키고, 이를 `try/catch`가 잡아 에러 상태로 전환합니다.
@@ -168,7 +210,7 @@ flowchart LR
 
 ---
 
-### Q6. 이벤트 → 상태 변경 → DOM 업데이트 연결 흐름 (React 기초)
+### Q6. 이벤트에서 상태 변경 및 DOM 업데이트 연결 흐름
 React의 `Event → setState() → Re-render` 패턴을 바닐라 JS에서 `appState`와 `render*()` 함수로 직접 구현한 **3가지 핵심 흐름**입니다.
 
 | 기능 | 1. 사용자 이벤트 (Event) | 2. 상태 변경 (State) | 3. DOM 업데이트 (Render) |
@@ -179,57 +221,16 @@ React의 `Event → setState() → Re-render` 패턴을 바닐라 JS에서 `appS
 
 ---
 
-## 5. 주요 구현 기능 및 기준값
+## 6. 실행 화면 스크린샷
 
-### 구현 기능 목록
-* **시맨틱 마크업 & 접근성**: 6개 필수 섹션(Hero, About, Skills, Projects, Contact, Footer), 앵커 내비게이션, `alt`, `<label for>`-`id`, `aria-*`, `prefers-reduced-motion` 지원
-* **모바일 퍼스트 반응형**: 기본 모바일(1열, 햄버거 메뉴) → 태블릿(`768px`, 2열, 가로 메뉴) → 데스크톱(`1024px`, 3열)
-* **인터랙티브 UI**: 햄버거 메뉴 토글(`classList.toggle('active')`), 부드러운 스크롤, 스크롤 시 헤더 배경 전환, 스크롤 탑 버튼(`↑`), `IntersectionObserver` 등장 애니메이션
-* **다크 모드 영속화**: `:root` / `[data-theme="dark"]` CSS 변수 전환 및 `localStorage` 저장/복원
-* **GitHub API 연동**: `woogie0403` 공개 저장소 최대 6개 최신순 조회 + 4대 상태 UI 및 403 에러 처리
-* **Contact 폼 UX**: 공백(`.trim()`)·필수값·정규표현식 이메일 검증, 실시간 피드백, `event.preventDefault()`, 첫 오류 필드 자동 포커스
-
-### 인터랙션 기준값 설정
-| 기능 | 설정 상수 (`js/main.js`) | 기준값 |
-| :--- | :--- | :--- |
-| 네비게이션 스크롤 배경색 변경 | `HEADER_SCROLL_THRESHOLD` | `60px` 이상 |
-| 스크롤 탑(`↑`) 버튼 노출 | `SCROLL_TOP_THRESHOLD` | `300px` 이상 |
-| 스크롤 등장 애니메이션 임계값 | `INTERSECTION_THRESHOLD` | `0.2` (요소 20% 노출 시) |
+| 데스크톱 화면 (`1280px` 라이트) | 모바일 화면 (`375px` 반응형) | 다크 모드 화면 (`1280px` 다크) |
+| :---: | :---: | :---: |
+| [<img src="./docs/screenshots/desktop.png" width="240" alt="데스크톱 화면">](./docs/screenshots/desktop.png) | [<img src="./docs/screenshots/mobile.png" width="140" alt="모바일 화면">](./docs/screenshots/mobile.png) | [<img src="./docs/screenshots/dark_mode.png" width="240" alt="다크 모드 화면">](./docs/screenshots/dark_mode.png) |
+| [원본 보기](./docs/screenshots/desktop.png) | [원본 보기](./docs/screenshots/mobile.png) | [원본 보기](./docs/screenshots/dark_mode.png) |
 
 ---
 
-## 6. 사용 기술 및 제약 사항 준수
-* **사용 기술**: HTML5, CSS3, Vanilla JavaScript (ES6+), GitHub REST API, Git / GitHub Pages
-* **제약 사항 점검 결과**:
-  * React, Vue, jQuery, Bootstrap, Tailwind CSS 등 외부 라이브러리 **미사용**
-  * `var` 키워드 **미사용** (`const`, `let`만 사용)
-  * HTML 인라인 이벤트(`onclick="..."`) **미사용** (`addEventListener` 사용)
-  * HTML/JS 인라인 스타일(`style="..."`, `.style.*`) **미사용** (CSS 변수 및 `classList` 제어)
-  * `<script defer>` 적용 및 최신 Chrome/Edge 브라우저 콘솔 오류 `0건` 확인
-
----
-
-## 7. 폴더 구조 및 로컬 실행 방법
-
-### 폴더 구조
-```text
-.
-├── index.html                   # 시맨틱 HTML5 메인 페이지 (6개 섹션)
-├── README.md                    # 프로젝트 문서 및 평가 발표용 정리
-├── css/
-│   └── style.css                # 디자인 토큰(:root/dark), Flex/Grid, 모바일 퍼스트 반응형
-├── js/
-│   └── main.js                  # 상태 관리(appState), 이벤트, API 연동, 폼 검증
-├── images/
-│   └── profile.svg              # 프로필 아바타 이미지
-└── docs/
-    └── screenshots/
-        ├── desktop.png          # 데스크톱(1280px) 실행 스크린샷
-        ├── mobile.png           # 모바일(375px) 실행 스크린샷
-        └── dark_mode.png        # 다크 모드 실행 스크린샷
-```
-
-### 로컬 실행 방법
+## 7. 로컬 실행 방법
 1. 저장소를 클론하거나 프로젝트 폴더를 VS Code로 엽니다.
 2. VS Code 확장 **Live Server**를 설치한 뒤 `index.html`에서 **`Open with Live Server`**를 실행합니다.
 3. 브라우저(`http://127.0.0.1:5500/index.html`)에서 데스크톱/모바일/다크모드 및 각 인터랙션을 확인합니다.
