@@ -125,7 +125,10 @@
         <h2 class="section-title">Projects</h2>
         <p class="section-subtitle">GitHub API 연동을 통해 저장소 목록을 동적으로 표시합니다.</p>
         <div id="projects-container" class="projects-grid" aria-live="polite">
-          <p class="projects-placeholder">GitHub 프로젝트 목록 영역 (STEP 8에서 API 연동 구현)</p>
+          <div class="projects-state">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>로딩 중...</p>
+          </div>
         </div>
       </div>
     </section>
@@ -184,7 +187,7 @@
       <p>&copy; 2026 홍길동. All rights reserved.</p>
       <ul class="social-links">
         <li>
-          <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/woogie0403" target="_blank" rel="noopener noreferrer">GitHub</a>
         </li>
         <li>
           <a href="mailto:example@email.com">Email</a>
