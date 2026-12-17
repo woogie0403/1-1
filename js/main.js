@@ -1,13 +1,20 @@
 'use strict';
 
-// 스크롤 기준값 (README에 명시할 기준 상수)
+// 상수 정의
 const HEADER_SCROLL_THRESHOLD = 60;
 const SCROLL_TOP_THRESHOLD = 300;
+const THEME_STORAGE_KEY = 'portfolio-theme';
+
+// 애플리케이션 상태 (이벤트 -> 상태 변경 -> 화면 업데이트)
+const appState = {
+  theme: 'light',
+};
 
 // DOM 요소 선택
 const header = document.querySelector('#header');
 const navMenu = document.querySelector('#nav-menu');
 const hamburgerBtn = document.querySelector('#hamburger-btn');
+const themeToggleBtn = document.querySelector('#theme-toggle');
 const anchorLinks = document.querySelectorAll('a[href^="#"]');
 const scrollTopBtn = document.querySelector('#scroll-top-btn');
 
@@ -61,8 +68,67 @@ const scrollToTop = () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
+// 5. 다크 모드 상태 관리 및 화면 렌더링
+const renderTheme = () => {
+  const isDark = appState.theme === 'dark';
+
+  if (isDark) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+
+  if (themeToggleBtn) {
+    themeToggleBtn.textContent = isDark ? '☀️' : '🌙';
+    themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+    themeToggleBtn.setAttribute(
+      'aria-label',
+      isDark ? '라이트 모드로 전환' : '다크 모드로 전환'
+    );
+  }
+};
+
+const setTheme = (nextTheme) => {
+  appState.theme = nextTheme === 'dark' ? 'dark' : 'light';
+
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, appState.theme);
+  } catch (error) {
+    console.warn('localStorage에 테마를 저장할 수 없습니다:', error);
+  }
+
+  renderTheme();
+};
+
+const toggleTheme = () => {
+  const nextTheme = appState.theme === 'dark' ? 'light' : 'dark';
+  setTheme(nextTheme);
+};
+
+const initTheme = () => {
+  let savedTheme = 'light';
+
+  try {
+    const storedValue = localStorage.getItem(THEME_STORAGE_KEY);
+    if (storedValue === 'dark' || storedValue === 'light') {
+      savedTheme = storedValue;
+    }
+  } catch (error) {
+    console.warn('localStorage에서 테마를 불러올 수 없습니다:', error);
+  }
+
+  appState.theme = savedTheme;
+  renderTheme();
+};
+
 // 이벤트 연결 및 초기 실행
 const init = () => {
+  initTheme();
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', toggleTheme);
+  }
+
   if (hamburgerBtn) {
     hamburgerBtn.addEventListener('click', toggleMobileMenu);
   }
